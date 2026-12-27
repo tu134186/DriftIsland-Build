@@ -679,7 +679,10 @@ static NSString *diHexFromUIColor(UIColor *c) {
 }
 static BOOL hideNoMusic; // 无音乐时隐藏小岛视频(开关控制)
 /* 3.1.70: 药丸黑底默认隐藏，独立于总开关，不读取旧 hideBlackPill 偏好。 */
-static const BOOL hideBlackPillOn = YES; // 保留原有 gain/platter 范围与展开态保护
+/* [KZSA 补丁] 改成 NO：保留系统原生的黑色药丸底。
+   原值 YES 会把 _SBGainMapView 整层摘掉、并隐藏 MTMaterialView 衬底，
+   结果待机时灵动岛两边发虚、下垂，跟原版不一样。 */
+static const BOOL hideBlackPillOn = NO; // 保留原有 gain/platter 范围与展开态保护
 void diGainRestoreAll(void);
 static void diGainInstallHook(void);
 static void diGainTriggerVisible(void);
